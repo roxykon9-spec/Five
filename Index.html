@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Case ID Verification - Amazon</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+    .logo {
+      width: 150px;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background: #ff9900;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #e68a00;
+    }
+    .profile {
+      margin-top: 20px;
+      display: none;
+    }
+    .profile img {
+      width: 100px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+    .error {
+      color: red;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="amazon.png" alt="Amazon Logo" class="logo">
+    <h2>Case ID Verification</h2>
+    <input type="text" id="caseId" placeholder="Enter Case ID">
+    <br>
+    <button onclick="verifyCase()">Verify</button>
+
+    <div id="error" class="error">Invalid Case ID</div>
+
+    <div id="profile" class="profile">
+      <img src="jacob.png" alt="Jacob Miller">
+      <h3>Jacob Miller</h3>
+      <p><strong>Case ID:</strong> 778249</p>
+      <p><strong>Email:</strong> jacob.miller@example.com</p>
+      <p><strong>Status:</strong> Verified</p>
+    </div>
+  </div>
+
+  <script>
+    function verifyCase() {
+      const caseId = document.getElementById("caseId").value;
+      const profile = document.getElementById("profile");
+      const error = document.getElementById("error");
+
+      if (caseId === "778249") {
+        profile.style.display = "block";
+        error.style.display = "none";
+      } else {
+        profile.style.display = "none";
+        error.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
